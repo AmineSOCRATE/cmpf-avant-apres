@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>cmpf.ma — État des lieux avant / après</title>
+<style>
+:root{--encre:#1d2433;--doux:#5b6475;--trait:#e3e6ec;--fond:#f6f7f9;--rouge:#c8102e;--vert:#1f7a4d;--bleu:#24426b}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--encre);background:var(--fond)}
+a{color:var(--bleu)}
+header.top{background:#fff;border-bottom:1px solid var(--trait)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+header.top .wrap{padding-top:40px;padding-bottom:32px}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px}
+.sous{color:var(--doux);margin:0 0 20px;max-width:820px}
+.lecture{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px}
+.lecture div{background:var(--fond);border:1px solid var(--trait);border-radius:8px;padding:12px 14px;font-size:14px}
+.lecture b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--doux);margin-bottom:2px}
+nav.barre{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--trait)}
+nav.barre .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+nav.barre select{font:inherit;padding:6px 8px;border:1px solid var(--trait);border-radius:6px;max-width:300px}
+.bascule{display:inline-flex;border:1px solid var(--trait);border-radius:6px;overflow:hidden}
+.bascule button{font:inherit;font-size:14px;border:0;background:#fff;padding:6px 14px;cursor:pointer}
+.bascule button[aria-pressed=true]{background:var(--encre);color:#fff}
+label.sync{font-size:14px;color:var(--doux);display:flex;gap:6px;align-items:center}
+main .wrap{padding-top:32px;padding-bottom:64px}
+h2{font-size:22px;margin:48px 0 6px}
+section.page{background:#fff;border:1px solid var(--trait);border-radius:10px;padding:24px;margin:0 0 28px}
+section.page h3{font-size:20px;margin:0 0 2px}
+.url{font-size:13px;color:var(--doux);margin:0 0 16px;word-break:break-all}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.tag.nouv{background:#e5f3ec;color:var(--vert)}
+.tag.trad{background:#e8eef7;color:var(--bleu)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.col h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.col.av h4{color:var(--rouge)} .col.ap h4{color:var(--vert)}
+.cadre{height:72vh;overflow:auto;border:1px solid var(--trait);border-radius:8px;background:#eef0f3;display:flex;justify-content:center;align-items:flex-start}
+.cadre img{display:block;width:100%;height:auto;cursor:zoom-in}
+.mode-mobile .cadre img{width:390px;max-width:100%}
+.vide{margin:auto;padding:24px;text-align:center;color:var(--doux);font-size:15px;max-width:340px}
+.texte{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+.texte h4{font-size:15px;margin:0 0 6px}
+.texte ul{margin:0;padding-left:20px}
+.texte li{margin:0 0 6px}
+.invisibles{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.carte{background:#fff;border:1px solid var(--trait);border-radius:10px;padding:20px}
+.carte h3{font-size:17px;margin:0 0 8px}
+.carte p{margin:0 0 8px;font-size:15px}
+.carte p.pq{color:var(--doux)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--trait);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--trait);vertical-align:top}
+th{background:var(--fond);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--doux)}
+td.n{white-space:nowrap}
+ul.liste li{margin-bottom:6px}
+#loupe{position:fixed;inset:0;background:rgba(20,24,32,.92);display:none;z-index:50;overflow:auto;cursor:zoom-out}
+#loupe img{display:block;margin:24px auto;max-width:min(1400px,96vw)}
+footer{color:var(--doux);font-size:13px;padding:24px 0 48px}
+
+.avis{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:16px}
+.avis ol{margin:0;padding-left:20px} .avis ol li{margin-bottom:8px;font-size:15px}
+.carte ul{margin:0;padding-left:20px} .carte ul li{margin-bottom:6px;font-size:15px}
+.regles{background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:14px 18px;font-size:15px;margin:16px 0}
+h3.sous-titre{font-size:18px;margin:32px 0 12px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+.galerie figure{margin:0;background:#fff;border:1px solid var(--trait);border-radius:10px;padding:14px}
+.galerie figure.large{grid-column:1/-1}
+.galerie img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;cursor:zoom-in}
+.galerie figure:not(.large) img{max-height:620px}
+.galerie figcaption{font-size:14px;color:var(--doux);margin-top:10px}
+@media (max-width:860px){.duo,.texte{grid-template-columns:1fr}.cadre{height:60vh}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <h1>Site cmpf.ma — état des lieux, avant et après</h1>
+  <p class="sous">Ce document montre, page par page, le site tel qu'il est en ligne aujourd'hui et la nouvelle version préparée. Pour chaque page, il indique ce qui a changé et pourquoi cette décision a été prise. Les travaux invisibles à l'écran (sécurité, informations destinées à Google, langues) sont décrits ensuite, puis le nouvel outil de demande d'avis Google.</p>
+  <div class="lecture">
+    <div><b>Avant</b>Le site actuellement en ligne, cmpf.ma.</div>
+    <div><b>Après</b>La nouvelle version, sur la copie de travail. Elle sera mise en ligne en une seule fois, à une date à fixer.</div>
+    <div><b>Captures</b>Pages entières, sur ordinateur (1 366 px) et sur téléphone (390 px). Cliquer sur une image pour l'agrandir.</div>
+  </div>
+</div></header>
+
+<nav class="barre" aria-label="Navigation"><div class="wrap">
+  <select id="aller" aria-label="Aller à une page"><option value="">Aller à une page…</option></select>
+  <div class="bascule" role="group" aria-label="Appareil">
+    <button type="button" data-app="ordinateur" aria-pressed="true">Ordinateur</button>
+    <button type="button" data-app="mobile" aria-pressed="false">Téléphone</button>
+  </div>
+  <label class="sync"><input type="checkbox" id="sync" checked> Faire défiler les deux captures ensemble</label>
+</div></nav>
+
+<main><div class="wrap">
+
+  <h2 id="resume" style="margin-top:0">En résumé</h2>
+  <table>
+    <thead><tr><th>Indicateur</th><th>Avant</th><th>Après</th></tr></thead>
+    <tbody>
+      <tr><td>Extensions présentant des failles de sécurité connues</td><td class="n">19</td><td class="n">0</td></tr>
+      <tr><td>Pages et services avec un titre et une description pour Google</td><td class="n">0 sur 40</td><td class="n">40 sur 40</td></tr>
+      <tr><td>Pages d'agence (une par ville)</td><td class="n">0</td><td class="n">13</td></tr>
+      <tr><td>Articles de 2026 relus et corrigés (faits, numéros, accents)</td><td class="n">0 sur 30</td><td class="n">30 sur 30</td></tr>
+      <tr><td>Services publiés en double sur Google</td><td class="n">3 paires</td><td class="n">0</td></tr>
+      <tr><td>Langues</td><td class="n">FR, EN, ES (automatique)</td><td class="n">FR, EN, ES, AR (relues)</td></tr>
+      <tr><td>Pages contrôlées dans les 4 langues sans erreur (liens, redirections, titres)</td><td class="n">non contrôlé</td><td class="n">207 sur 207</td></tr>
+      <tr><td>Outil pour demander des avis Google aux clients</td><td class="n">aucun</td><td class="n">prêt (WhatsApp et e-mail, 4 langues)</td></tr>
+      <tr><td>Clics depuis Google (28 jours)</td><td class="n">764</td><td class="n">à mesurer 4 à 8 semaines après la mise en ligne</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="pages">Page par page</h2>
+  <div id="liste"></div>
+
+  <h2 id="invisible">Ce qui ne se voit pas à l'écran</h2>
+  <p class="sous">Une partie importante du travail ne change pas l'apparence des pages, mais la sécurité du site et la manière dont Google le lit.</p>
+  <div class="invisibles" id="invisibles"></div>
+
+  <h2 id="avis">Nouveau : les demandes d'avis Google</h2>
+  <p class="sous">Après chaque intervention, la CMPF envoie au client un message unique, sobre et respectueux, qui l'invite à donner son avis sur la fiche Google de l'agence. Plus une agence a d'avis récents, plus elle apparaît dans Google Maps et plus elle inspire confiance.</p>
+  <div class="avis">
+    <div class="carte">
+      <h3>Le principe</h3>
+      <p>Le message part par WhatsApp, par e-mail, ou les deux : la personne chargée des envois choisit pour chaque client.</p>
+      <p>Il existe en français, en arabe (version religieuse pour une famille musulmane, version neutre sinon), en anglais et en espagnol. Le nom du client, l'agence et le service sont remplis automatiquement.</p>
+      <p class="pq"><b>Pourquoi :</b> les avis récents comptent parmi les premiers critères de Google pour classer une agence dans Google Maps. La plupart des clients satisfaits ne pensent pas à en laisser un si on ne le leur demande pas.</p>
+    </div>
+    <div class="carte">
+      <h3>Comment ça marche, pour la personne chargée des envois</h3>
+      <ol>
+        <li>Après l'intervention, elle se connecte à son espace sur le site (elle ne voit que cet outil) et clique sur « Ajouter un client » : agence, service, date, langue, nom, numéro WhatsApp ou e-mail.</li>
+        <li>L'outil propose une date d'envoi, modifiable, et affiche le message rempli. Elle peut le retoucher pour ce client.</li>
+        <li>Le jour prévu, l'e-mail part tout seul. Le message WhatsApp apparaît dans « À envoyer » : un clic ouvre WhatsApp avec le texte prêt, elle l'envoie puis clique sur « C'est envoyé ».</li>
+        <li>La liste indique si le client a ouvert le lien d'avis.</li>
+      </ol>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Service</th><th>Quand envoyer le message</th></tr></thead>
+    <tbody>
+      <tr><td>Obsèques</td><td>Au moment que vous jugez opportun ; de préférence 10 jours après l'inhumation, vers 11 h</td></tr>
+      <tr><td>Rapatriement de corps</td><td>Au moment que vous jugez opportun ; de préférence 10 jours après l'arrivée du défunt, vers 11 h</td></tr>
+      <tr><td>Ambulance</td><td>Au moment que vous jugez opportun ; de préférence le jour même, environ 3 h après (entre 10 h et 19 h). Pas d'envoi si le patient est décédé ou dans un état grave</td></tr>
+      <tr><td>Dépannage et remorquage</td><td>Au moment que vous jugez opportun ; de préférence le jour même, environ 3 h après (entre 10 h et 19 h)</td></tr>
+    </tbody>
+  </table>
+  <div class="regles"><b>Règles respectées (exigences de Google) :</b> tous les clients reçoivent la demande, satisfaits ou non ; un seul message, sans relance ; rien en échange d'un avis. Les noms, numéros et adresses sont effacés automatiquement 6 mois après l'intervention (loi 09-08).</div>
+
+  <h3 class="sous-titre">À quoi ressemblent les messages</h3>
+  <div class="galerie">
+    <figure><img loading="lazy" src="img/avis-whatsapp-fr.png" alt="Message WhatsApp de demande d'avis reçu par un client"><figcaption>Message WhatsApp reçu par le client. Le lien court cmpf.ma/avis/… mène directement à la page d'avis Google de l'agence ; WhatsApp affiche au-dessus un aperçu avec le logo de la CMPF. (Reconstitution, exemple fictif.)</figcaption></figure>
+    <figure><img loading="lazy" src="img/avis-email-ar-mobile.png" alt="E-mail de demande d'avis en arabe, sur téléphone"><figcaption>E-mail en arabe, sur téléphone (exemple fictif).</figcaption></figure>
+    <figure class="large"><img loading="lazy" src="img/avis-email-fr.png" alt="E-mail de demande d'avis en français, sur ordinateur"><figcaption>E-mail sur ordinateur, aux couleurs de la CMPF, avec le bouton « Donner mon avis sur Google » (exemple fictif).</figcaption></figure>
+  </div>
+
+  <h3 class="sous-titre">L'outil dans l'espace d'administration</h3>
+  <div class="galerie">
+    <figure class="large"><img loading="lazy" src="img/avis-outil-ajout.png" alt="Écran Ajouter un client de l'outil de demandes d'avis"><figcaption>Écran « Ajouter un client », avec l'aperçu du message (exemple fictif).</figcaption></figure>
+    <figure class="large"><img loading="lazy" src="img/avis-outil-liste.png" alt="Liste des demandes d'avis"><figcaption>Liste des demandes : messages WhatsApp du jour à envoyer, puis toutes les demandes avec leur statut et l'ouverture du lien d'avis (exemples fictifs).</figcaption></figure>
+  </div>
+
+  <h3 class="sous-titre">Ce qu'il faut de la CMPF avant la mise en service</h3>
+  <div class="carte">
+    <ul>
+      <li>Désigner la personne chargée des envois (un compte lui sera créé).</li>
+      <li>Une adresse e-mail de la CMPF pour l'envoi des messages (sinon les e-mails risquent d'arriver en courrier indésirable).</li>
+      <li>Le lien « Demander des avis » de la fiche Google de chaque agence (sans lui, le message renvoie vers la fiche, et le client doit chercher le bouton « Avis »).</li>
+      <li>Les fiches Google de Nador, Laâyoune et Dakhla : sans fiche, aucune demande n'est possible pour ces agences.</li>
+      <li>La relecture des messages en arabe, et si possible en anglais et en espagnol.</li>
+    </ul>
+  </div>
+
+  <h2 id="suite">Ce qui reste à faire</h2>
+  <div class="carte">
+    <ul class="liste">
+      <li><b>Mise en ligne</b> de la nouvelle version, en une seule fois, après avoir vérifié ce qui a changé sur le site en ligne depuis la création de la copie de travail (articles, formulaires, comptes), pour ne rien perdre.</li>
+      <li><b>Fiches Google des agences</b> : la position exacte et le lien de la fiche sont en place pour 10 agences. Il manque la position de Tétouan et les fiches de Nador, Laâyoune et Dakhla, en attente de validation par Google.</li>
+      <li><b>Mesures après la mise en ligne</b> : vitesse (PageSpeed), pages présentes dans Google, clics et positions, 4 à 8 semaines après.</li>
+      <li><b>Demandes d'avis</b> : mise en service après la mise en ligne, dès que la CMPF a fourni les éléments ci-dessus.</li>
+      <li><b>Ce qui est attendu de la CMPF</b> : accès à l'hébergement, licences des extensions payantes, changement des mots de passe, photos des agences et des équipes, relecture de l'arabe, et les éléments pour les demandes d'avis.</li>
+    </ul>
+  </div>
+
+</div></main>
+
+<footer><div class="wrap">Les captures « après » proviennent de la copie de travail du site ; l'affichage en ligne pourra différer légèrement (cache, publicités de cookies, contenus ajoutés entre-temps). La fenêtre du chat a été fermée avant chaque capture.</div></footer>
+
+<div id="loupe" role="dialog" aria-label="Image agrandie"><img alt=""></div>
+
+<script>
+const PAGES = [
+ {cle:'accueil', titre:'Accueil', url:'/',
+  change:[
+   "Le diaporama du haut de page est remplacé par une photo fixe, avec un titre clair : « Pompes funèbres au Maroc : la CMPF à vos côtés, 24h/24 », et deux boutons : Appeler et WhatsApp.",
+   "Les 6 services principaux sont présentés en grandes cartes, les autres dans un encadré.",
+   "Les chiffres sont mis à jour : 13 agences (au lieu de 12 villes), 124 véhicules (au lieu de 153), 75 ans d'existence.",
+   "Nouvelle section « Nos 13 agences au Maroc », avec un lien vers chaque page d'agence.",
+   "Actualités : les 3 derniers articles s'affichent, au lieu de 3 anciens articles non classés."
+  ],
+  pourquoi:[
+   "Une famille qui arrive sur le site doit comprendre en quelques secondes ce que fait la CMPF et pouvoir appeler tout de suite.",
+   "Le diaporama pesait environ 2,25 Mo d'images : il ralentissait l'affichage, surtout sur téléphone.",
+   "Des chiffres faux ou anciens nuisent à la confiance.",
+   "Les liens vers les agences aident Google à associer la CMPF à chaque ville (« pompes funèbres Fès », « ambulance Tanger »)."
+  ]},
+ {cle:'rapatriement', titre:'Rapatriement international de corps', url:'/services/rapatriement-international/',
+  change:[
+   "Texte réécrit à partir des réponses de la CMPF au questionnaire : délai (le jour même si les documents sont prêts), documents nécessaires, devis gratuit, langues parlées, familles sans assurance, paiement depuis l'étranger.",
+   "Questions fréquentes ajoutées, boutons Appeler et WhatsApp.",
+   "Le carrousel du haut de page est remplacé par une seule photo, décrite pour Google.",
+   "Chaque ville citée renvoie vers la page de son agence."
+  ],
+  pourquoi:[
+   "C'est le service le plus recherché par les familles à l'étranger. Leurs questions sont toujours les mêmes : combien de temps, quels papiers, quel prix.",
+   "Les questions fréquentes peuvent apparaître directement dans les résultats de Google.",
+   "La photo du carrousel n'avait aucune description lisible par Google."
+  ]},
+ {cle:'pf-musulmanes', titre:'Pompes funèbres musulmanes', url:'/services/pompes-funebres-musulmanes/',
+  change:[
+   "Texte réécrit : documents, délais, toilette mortuaire par des hommes ou des femmes, prière à la mosquée, emplacement, lecture du Coran, tente, brancard ou cercueil.",
+   "9 questions fréquentes, étapes de la prise en charge, liste des 13 agences, boutons Appeler et WhatsApp.",
+   "Un bloc qui recopiait la page Rapatriement a été retiré.",
+   "Ce service existait en deux pages presque identiques : elles sont regroupées en une seule, et l'ancienne adresse redirige vers la nouvelle."
+  ],
+  pourquoi:[
+   "Les familles cherchent des réponses précises, dans un moment difficile : le texte répond aux questions réellement posées à la CMPF.",
+   "Deux pages identiques se font concurrence dans Google : aucune des deux ne se classe bien. Le texte recopié d'une autre page a le même effet.",
+   "La redirection garde les visiteurs et la valeur acquise par l'ancienne adresse."
+  ]},
+ {cle:'pf-non-musulmanes', titre:'Pompes funèbres non musulmanes', url:'/services/pompes-funebres-non-musulmanes/',
+  change:[
+   "Texte réécrit : toutes confessions, crémation à l'étranger, plus de 1 500 cercueils, caveau en 48 heures, deux ateliers, cimetière dans chaque ville.",
+   "8 questions fréquentes, étapes, liste des 13 agences, bloc de contact.",
+   "Blocs recopiés d'autres pages retirés ; pages en double regroupées avec redirection."
+  ],
+  pourquoi:[
+   "Les familles étrangères ou non musulmanes ont des questions particulières (crémation, rapatriement, rite) auxquelles l'ancienne page ne répondait pas.",
+   "Même raison que pour la page précédente : une seule page claire par service."
+  ]},
+ {cle:'ambulance', titre:'Ambulance et assistance médicale', url:'/services/ambulance-et-assistance-medicale/',
+  change:[
+   "Texte réécrit : 44 ambulances, 30 minutes en moyenne en ville, avion sanitaire, transport héliporté et couveuse, devis gratuit, langues parlées.",
+   "Questions fréquentes et liens vers les agences."
+  ],
+  pourquoi:[
+   "Des chiffres concrets (nombre d'ambulances, délai) rassurent et distinguent la CMPF.",
+   "Les recherches « ambulance + ville » sont fréquentes : les liens vers les agences y répondent."
+  ]},
+ {cle:'depannage', titre:'Dépannage et remorquage', url:'/services/depannage-et-remorquage/',
+  change:[
+   "Texte réécrit : 13 agences (moyens propres dans 6 villes, partenaires ailleurs), 10 dépanneuses, 30 minutes en moyenne en ville.",
+   "Bouton d'appel en haut de page, 8 questions fréquentes.",
+   "Le dépannage sur autoroute n'est plus annoncé."
+  ],
+  pourquoi:[
+   "Sur autoroute, seuls les dépanneurs agréés par Autoroutes du Maroc peuvent intervenir. Annoncer ce service provoquait des appels déçus et exposait la CMPF.",
+   "Un automobiliste en panne veut appeler tout de suite : le bouton est visible sans faire défiler."
+  ]},
+ {cle:'qui-sommes-nous', titre:'Qui sommes-nous', url:'/qui-sommes-nous/',
+  change:[
+   "Page reconstruite : photo en bandeau, titre « Compagnie marocaine de pompes funèbres : 75 ans au service des familles ».",
+   "Histoire de la CMPF, chiffres à jour, valeurs, liens vers les services et les agences."
+  ],
+  pourquoi:[
+   "Cette page est lue par ceux qui hésitent : l'ancienneté et la taille du réseau sont les meilleurs arguments de confiance.",
+   "Google tient compte de l'expérience et de la réputation d'une entreprise, surtout dans les domaines sensibles."
+  ]},
+ {cle:'contact', titre:'Contact', url:'/contact/',
+  change:[
+   "Titre « Contactez la CMPF, 24h/24 et 7j/7 », boutons Appeler et WhatsApp en haut.",
+   "Trois cartes : urgence (numéros du siège), WhatsApp, siège (adresse, itinéraire, e-mail), puis le formulaire.",
+   "La carte pointe sur la position exacte de la fiche Google de Casablanca."
+  ],
+  pourquoi:[
+   "En cas de décès, on appelle : le téléphone passe avant le formulaire.",
+   "Une adresse et une position identiques sur le site et sur Google Maps renforcent le classement local."
+  ]},
+ {cle:'agences', titre:'Nos agences', url:'/agences/',
+  change:[
+   "Page refaite : titre « Nos 13 agences de pompes funèbres au Maroc », 13 cartes par ordre alphabétique (adresse, téléphone fixe, WhatsApp).",
+   "Deux boutons par agence : « Voir l'agence » (sa page) et « Localiser » (sa fiche Google Maps).",
+   "Une section cachée contenait 12 agences avec des numéros fictifs du modèle d'origine : elle est supprimée.",
+   "Dakhla ajoutée ; numéro de Tanger corrigé."
+  ],
+  pourquoi:[
+   "Un faux numéro, même caché, peut être lu par Google et recopié dans d'autres annuaires.",
+   "Le bouton « Localiser » envoie vers la fiche Google de l'agence : itinéraire, horaires et avis. Ce lien renforce aussi la fiche dans Google Maps."
+  ]},
+ {cle:'agence-casablanca', titre:'Agence de Casablanca (exemple des 13 pages d\'agence)', url:'/agences/casablanca/', nouveau:true,
+  vide:"Cette page n'existait pas. Aucune agence n'avait sa propre page.",
+  change:[
+   "Une page par agence (13 au total) : présentation propre à la ville, adresse, téléphones, WhatsApp de l'agence, carte, quartiers desservis, services, questions fréquentes.",
+   "Sur ces pages, le bouton WhatsApp flottant renvoie vers le WhatsApp de l'agence.",
+   "Chaque page indique à Google l'adresse et la position exacte de l'agence, et le lien de sa fiche Google Maps."
+  ],
+  pourquoi:[
+   "La majorité des recherches sont locales : « pompes funèbres Casablanca », « ambulance Agadir ». Sans page par ville, le site ne pouvait pas apparaître sur ces recherches.",
+   "C'est le premier effet attendu de la refonte, dans les 2 à 4 mois."
+  ]},
+ {cle:'catalogue', titre:'Catalogue funéraire', url:'avant : /shop/ — après : /catalogue/', nouveau:true,
+  change:[
+   "L'ancienne adresse du catalogue affichait les produits sans titre ni texte ; dans l'onglet du navigateur et dans Google, la page s'appelait « Page Not Found ». Elle est remplacée par une page « Catalogue funéraire de la CMPF », avec une introduction et les 7 catégories.",
+   "Le menu « Catalogues » pointait vers une page vide (#) : il mène désormais au catalogue.",
+   "Noms des produits corrigés (par exemple « Cercueil Pointel sans croix » et « avec croix »), texte pour chaque catégorie.",
+   "Les fiches produits, sans texte, sont retirées de Google ; les catégories y restent.",
+   "WooCommerce (outil de boutique en ligne, dont le panier ne servait pas) est remplacé par un catalogue simple : mêmes adresses, mêmes 107 modèles, et un bouton « Demander ce modèle sur WhatsApp » à la place du panier."
+  ],
+  pourquoi:[
+   "Une page titrée « Page Not Found » donne une mauvaise image et Google la traite comme une erreur.",
+   "Des dizaines de fiches produits sans texte affaiblissent le site aux yeux de Google ; les catégories, elles, ont un texte utile.",
+   "La CMPF ne vend pas en ligne : les familles demandent un modèle et un prix. Un bouton WhatsApp correspond à cet usage, et le site a une extension lourde de moins à mettre à jour."
+  ]},
+ {cle:'article', titre:'Article de blog (exemple : coût d\'un enterrement au Maroc)', url:'/cout-enterrement-maroc-2026/',
+  change:[
+   "Les 30 articles de 2026 ont été relus et corrigés : accents, numéros de téléphone inventés, numéros d'urgence faux (SAMU, Protection civile, Police), « 12 agences » corrigé en 13, villes sans agence retirées.",
+   "Affirmations contraires aux réponses de la CMPF retirées (dépannage sur autoroute, flotte de poids lourds).",
+   "Liens vers les pages de service et d'agence, auteur « CMPF », titre et description pour Google.",
+   "Images portant la marque d'autres sociétés remplacées."
+  ],
+  pourquoi:[
+   "Un numéro d'urgence faux dans un article funéraire peut avoir des conséquences graves pour une famille.",
+   "Google évalue la fiabilité des contenus sensibles : des erreurs de faits ou d'orthographe font baisser tout le site."
+  ]},
+ {cle:'arabe', titre:'Version arabe', url:'/ar/', nouveau:true,
+  vide:"Le site n'avait pas de version arabe.",
+  change:[
+   "Langue arabe ajoutée au site : accueil, pages de service, Qui sommes-nous, Contact, Agences, 13 pages d'agence, catalogue.",
+   "Affichage de droite à gauche corrigé : adresses en lettres latines, numéros, pied de page, icônes des réseaux sociaux.",
+   "Le chat répond en arabe (standard ou darija) et ses textes sont traduits.",
+   "Formules neutres pour le défunt : « فقيدكم », masculin, est remplacé par des tournures valables pour un homme ou une femme.",
+   "Sur téléphone, le bouton WhatsApp du haut de l'accueil n'est plus caché par la bulle flottante."
+  ],
+  pourquoi:[
+   "Une grande partie des familles au Maroc cherche en arabe : sans version arabe, ces recherches allaient à d'autres sites.",
+   "Une adresse ou un numéro affiché à l'envers fait perdre confiance et peut faire composer un mauvais numéro."
+  ]},
+ {cle:'anglais', titre:'Version anglaise (l\'espagnol suit le même modèle)', url:'/en/', trad:true,
+  change:[
+   "Les traductions automatiques sont remplacées par des traductions relues, avec le vocabulaire utilisé par les familles étrangères (« repatriation of the deceased », « repatriación de restos mortales »).",
+   "Menus, pied de page, boutons et chat traduits.",
+   "Seules les pages relues sont ouvertes à Google ; le blog et les fiches produits traduits restent hors de Google."
+  ],
+  pourquoi:[
+   "Les familles d'Europe qui rapatrient un proche cherchent en anglais, en espagnol ou en français : une traduction approximative leur fait douter du sérieux de la société.",
+   "Des centaines de pages traduites automatiquement et mal relues pèsent sur la qualité du site entier aux yeux de Google."
+  ]}
+];
+
+const INVISIBLES = [
+ {t:"Sécurité et extensions", c:"19 extensions présentaient des failles de sécurité connues : toutes sont corrigées ou retirées. 13 extensions inutiles ou payantes sans licence ont été supprimées (dont le diaporama et deux outils de sauvegarde en double). 13 autres extensions inutilisées ont ensuite été retirées (anciens outils de l'agence, outils de démonstration du thème, outil qui bloquait le copier-coller sur tout le site), et WooCommerce a été remplacé par un catalogue simple.", p:"Un site funéraire piraté (pages de spam, redirections) perd la confiance des familles et sa place dans Google, parfois pour des mois."},
+ {t:"Titres et descriptions pour Google", c:"Chaque page principale a son titre et sa description, qui s'affichent dans les résultats de recherche : 40 sur 40, contre 0 avant.", p:"C'est ce que la famille lit dans Google avant de cliquer : un titre clair avec le service et la ville donne envie de choisir la CMPF."},
+ {t:"Données structurées", c:"Le site indique à Google, dans un format qu'il lit directement : société de pompes funèbres, adresse et position de chaque agence, téléphones, horaires 24h/24, questions fréquentes, lien de la fiche Google Maps.", p:"Ces informations peuvent s'afficher directement dans les résultats et sur Google Maps, et confirment que le site et les fiches Google parlent de la même entreprise."},
+ {t:"Fiches Google Maps reliées au site", c:"Pour 10 agences, la position exacte et le lien de la fiche Google sont repris sur la page de l'agence, sur la page Agences (bouton « Localiser ») et dans les données pour Google.", p:"Google classe mieux une fiche quand le site confirme la même adresse et la même position."},
+ {t:"Pages en double et redirections", c:"3 services publiés deux fois ont été regroupés. 38 redirections contrôlées : chaque ancienne adresse mène directement à la bonne page. Les anciens articles de 2013 à 2016 hors sujet ont été redirigés ou retirés.", p:"Une ancienne adresse cassée fait perdre le visiteur et la valeur que Google lui accordait."},
+ {t:"Vitesse", c:"Diaporama retiré, images au format WebP, images et cartes chargées seulement quand elles deviennent visibles, scripts retardés.", p:"Sur téléphone, chaque seconde d'attente fait partir des visiteurs ; Google tient compte de la vitesse dans son classement."},
+ {t:"Contact : WhatsApp et chat", c:"Bouton WhatsApp sur toutes les pages (numéro de l'agence sur les pages d'agence). Chat : il répond dans la langue du visiteur et connaît les 13 agences avec leurs vrais numéros ; le bouton ne recouvre plus la fenêtre ouverte.", p:"Beaucoup de familles préfèrent écrire plutôt qu'appeler, surtout depuis l'étranger."},
+ {t:"Contrôle complet du site", c:"Tout le site a été vérifié dans les 4 langues : 207 pages, 593 liens, toutes les redirections, le formulaire de contact et l'affichage sur téléphone. Deux défauts trouvés et corrigés : une ancienne adresse qui renvoyait une erreur en anglais et en arabe, et la page du blog qui débordait sur téléphone.", p:"Un lien cassé ou une page en erreur, c'est une famille qui ne trouve pas l'information et un signal négatif pour Google. Ce contrôle pourra être relancé après la mise en ligne."},
+ {t:"Base de données allégée et page de maintenance", c:"Base de données réduite de 154 à 69 Mo (anciennes copies de pages supprimées, seules les 5 dernières versions de chaque page sont désormais gardées). Pendant la mise en ligne, les visiteurs verront une page sobre avec les numéros d'appel et WhatsApp, au lieu d'un site en travaux.", p:"Une base plus légère rend le site plus rapide à sauvegarder et la mise en ligne plus sûre ; une famille qui arrive pendant les travaux peut quand même joindre la CMPF."},
+ {t:"Corrections d'affichage", c:"En-tête qui reste visible au défilement, pictogramme WhatsApp recentré, polices du site rétablies, adresse et copyright du pied de page corrigés (« © CMPF. Tous droits réservés. » au lieu de « © 2025 »).", p:"Des détails qui, accumulés, donnent une impression de site négligé."}
+];
+
+const IMG = 'img/';
+let appareil = 'ordinateur';
+
+function liste(items){ return '<ul>' + items.map(x => '<li>' + x + '</li>').join('') + '</ul>'; }
+function colonne(p, quand){
+  const src = IMG + p.cle + '-' + quand + '-' + appareil + '.jpg';
+  const lbl = quand === 'avant' ? 'Avant — en ligne' : 'Après — nouvelle version';
+  const vide = quand === 'avant' && p.vide;
+  return '<div class="col ' + (quand === 'avant' ? 'av' : 'ap') + '"><h4>' + lbl + '</h4><div class="cadre">' +
+    (vide ? '<p class="vide">' + p.vide + '</p>' :
+      '<img loading="lazy" src="' + src + '" alt="' + p.titre + ', ' + (quand === 'avant' ? 'avant' : 'après') + ', ' + (appareil === 'mobile' ? 'téléphone' : 'ordinateur') + '" onerror="this.replaceWith(Object.assign(document.createElement(\'p\'),{className:\'vide\',textContent:\'Capture non disponible.\'}))">') +
+    '</div></div>';
+}
+function rendre(){
+  document.body.classList.toggle('mode-mobile', appareil === 'mobile');
+  document.getElementById('liste').innerHTML = PAGES.map(p =>
+    '<section class="page" id="p-' + p.cle + '"><h3>' + p.titre +
+    (p.nouveau ? '<span class="tag nouv">Nouveau</span>' : '') + (p.trad ? '<span class="tag trad">Traduction</span>' : '') +
+    '</h3><p class="url">' + p.url + '</p><div class="duo">' + colonne(p,'avant') + colonne(p,'apres') + '</div>' +
+    '<div class="texte"><div><h4>Ce qui a changé</h4>' + liste(p.change) + '</div><div><h4>Pourquoi</h4>' + liste(p.pourquoi) + '</div></div></section>'
+  ).join('');
+  lierDefilement();
+}
+function lierDefilement(){
+  document.querySelectorAll('.duo').forEach(duo => {
+    const c = duo.querySelectorAll('.cadre'); if (c.length < 2) return;
+    let verrou = false;
+    c.forEach((a, i) => a.addEventListener('scroll', () => {
+      if (!document.getElementById('sync').checked || verrou) return;
+      const b = c[1 - i]; const max = a.scrollHeight - a.clientHeight; if (max <= 0) return;
+      verrou = true; b.scrollTop = a.scrollTop / max * (b.scrollHeight - b.clientHeight);
+      requestAnimationFrame(() => verrou = false);
+    }));
+  });
+}
+document.getElementById('invisibles').innerHTML = INVISIBLES.map(x =>
+  '<div class="carte"><h3>' + x.t + '</h3><p>' + x.c + '</p><p class="pq"><b>Pourquoi :</b> ' + x.p + '</p></div>').join('');
+const sel = document.getElementById('aller');
+PAGES.forEach(p => sel.insertAdjacentHTML('beforeend', '<option value="p-' + p.cle + '">' + p.titre + '</option>'));
+sel.insertAdjacentHTML('beforeend', '<option value="invisible">Ce qui ne se voit pas à l\'écran</option><option value="avis">Demandes d\'avis Google</option><option value="suite">Ce qui reste à faire</option>');
+sel.addEventListener('change', () => { if (sel.value) document.getElementById(sel.value).scrollIntoView({behavior:'smooth'}); sel.value=''; });
+document.querySelectorAll('.bascule button').forEach(b => b.addEventListener('click', () => {
+  appareil = b.dataset.app;
+  document.querySelectorAll('.bascule button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  rendre();
+}));
+const loupe = document.getElementById('loupe');
+document.addEventListener('click', e => {
+  if (e.target.matches('.cadre img, .galerie img')) { loupe.querySelector('img').src = e.target.src; loupe.style.display = 'block'; loupe.scrollTop = 0; }
+  else if (e.target.closest('#loupe')) loupe.style.display = 'none';
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') loupe.style.display = 'none'; });
+rendre();
+</script>
+</body>
+</html>
