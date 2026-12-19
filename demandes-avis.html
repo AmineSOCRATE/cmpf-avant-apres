@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CMPF — L'outil de demandes d'avis Google</title>
+<style>
+:root{--encre:#1d2433;--doux:#5b6475;--trait:#e3e6ec;--fond:#f6f7f9;--vert:#1f7a4d;--bleu:#24426b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--encre);background:var(--fond)}
+a{color:var(--bleu)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{background:#fff;border-bottom:1px solid var(--trait)}
+header.top .wrap{padding-top:28px;padding-bottom:32px}
+.retour{display:inline-block;font-size:14px;margin-bottom:20px}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px}
+h2{font-size:22px;line-height:1.3;margin:56px 0 6px;scroll-margin-top:16px}
+h3{font-size:18px;line-height:1.35;margin:0 0 8px}
+p{margin:0 0 12px}
+.sous{color:var(--doux);max-width:820px;margin:0 0 20px}
+.etat{background:#e5f3ec;border:1px solid #bfe0cf;border-radius:8px;padding:12px 16px;max-width:820px;margin:0}
+nav.somm{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:20px;font-size:15px}
+main .wrap{padding-top:8px;padding-bottom:64px}
+.etape{background:#fff;border:1px solid var(--trait);border-radius:10px;padding:24px;margin:0 0 20px}
+.etape p,.etape ul{max-width:820px}
+.etape .num{color:var(--doux);font-size:14px;font-weight:600;margin:0 0 2px}
+ul{margin:0 0 12px;padding-left:20px} li{margin-bottom:6px}
+figure{margin:16px 0 0}
+img{display:block;max-width:100%;height:auto}
+figure img{border:1px solid var(--trait);border-radius:8px;cursor:zoom-in}
+figure.petit img{max-width:min(100%,420px)}
+figcaption{font-size:14px;color:var(--doux);margin-top:8px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.trio figure{margin:0;background:#fff;border:1px solid var(--trait);border-radius:10px;padding:14px}
+.trio img{max-height:560px;margin:0 auto}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.carte{background:#fff;border:1px solid var(--trait);border-radius:10px;padding:20px}
+.carte :last-child{margin-bottom:0}
+.defile{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--trait);font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--trait);vertical-align:top}
+thead th{background:var(--fond);font-size:14px;color:var(--doux)}
+tbody th{font-weight:600}
+footer{color:var(--doux);font-size:14px;padding:0 0 48px}
+#loupe{position:fixed;inset:0;background:rgba(20,24,32,.92);display:none;z-index:50;overflow:auto;cursor:zoom-out}
+#loupe img{margin:24px auto;max-width:min(1400px,96vw)}
+@media (max-width:860px){.trio,.duo{grid-template-columns:1fr}.wrap{padding:0 16px}.etape{padding:18px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="retour" href="index.html">← Retour à l'état des lieux du site</a>
+  <h1>L'outil de demandes d'avis Google</h1>
+  <p class="sous">Après une intervention, l'agence invite le client, par WhatsApp ou par e-mail, à donner son avis sur Google. Cet outil prépare le message, rappelle à l'agence quand l'envoyer et garde la trace de ce qui est parti.</p>
+  <p class="etat"><b>Où en est-on ?</b> L'outil est développé et testé sur une copie de travail. Il n'est pas encore en ligne : il reste à fournir les <a href="#fournir">éléments listés en bas de page</a>.</p>
+  <nav class="somm" aria-label="Sommaire">
+    <a href="#pourquoi">Pourquoi</a><a href="#parcours">Le parcours</a><a href="#messages">Les messages reçus</a><a href="#siege">Agences et siège</a><a href="#quand">Quand envoyer</a><a href="#regles">Règles</a><a href="#fournir">À fournir</a><a href="#suite">Plus tard</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+
+  <h2 id="pourquoi">Pourquoi demander des avis</h2>
+  <div class="duo">
+    <div class="carte">
+      <h3>Être trouvé et choisi</h3>
+      <p>Quand une famille cherche « pompes funèbres » ou « ambulance » dans sa ville, Google affiche d'abord des fiches Google Maps. Le nombre d'avis et la note comptent dans ce classement, et la famille les lit avant d'appeler.</p>
+    </div>
+    <div class="carte">
+      <h3>Le demander, avec tact</h3>
+      <p>La plupart des clients satisfaits ne pensent pas à laisser un avis. Un message unique et respectueux, envoyé au bon moment, suffit à le leur proposer. Ils restent entièrement libres de répondre ou non.</p>
+    </div>
+  </div>
+
+  <h2 id="parcours">Le parcours, étape par étape</h2>
+  <p class="sous">Une personne au bureau de chaque agence utilise l'outil, sur ordinateur ou sur téléphone. <b>Aucun message ne part sans son accord.</b> Tous les noms et numéros de clients montrés ici sont fictifs. Cliquer sur une image pour l'agrandir.</p>
+
+  <section class="etape">
+    <p class="num">Étape 1</p>
+    <h3>Se connecter</h3>
+    <p>Chaque agence a son propre compte et ne voit que ses clients.</p>
+    <figure><img loading="lazy" src="img/outil-connexion.png" width="1920" height="1080" alt="Page de connexion de l'outil"></figure>
+  </section>
+
+  <section class="etape">
+    <p class="num">Étape 2</p>
+    <h3>Saisir le client et programmer la demande</h3>
+    <p>L'agence indique le service rendu, le nom du client, sa langue et son numéro WhatsApp ou son e-mail. L'outil propose une date d'envoi, modifiable, et affiche aussitôt le message tel que le client le recevra. Le texte peut être retouché pour ce client.</p>
+    <figure><img loading="lazy" src="img/outil-saisie.png" width="1920" height="1725" alt="Formulaire de nouvelle demande, avec l'aperçu du message à droite"><figcaption>À droite, le message se remplit au fil de la saisie. L'avertissement jaune disparaîtra quand le lien d'avis de l'agence aura été fourni.</figcaption></figure>
+  </section>
+
+  <section class="etape">
+    <p class="num">Contrôle automatique</p>
+    <h3>Le client a-t-il déjà été contacté ?</h3>
+    <p>Si le même numéro ou le même e-mail a déjà une demande, l'outil prévient avant d'enregistrer. Si elle vient d'une autre agence, il indique laquelle et à quelle date, sans montrer le nom du client.</p>
+    <figure class="petit"><img loading="lazy" src="img/outil-doublon.png" alt="Alerte : ce client a déjà une demande"></figure>
+  </section>
+
+  <section class="etape">
+    <p class="num">Étape 3</p>
+    <h3>Être prévenu le jour prévu</h3>
+    <p>À la date choisie, un rappel s'affiche sur le tableau de bord. L'agence reçoit aussi un e-mail de rappel, au plus un par jour, sans aucune donnée de client.</p>
+    <figure><img loading="lazy" src="img/outil-rappel.png" width="1920" height="1080" alt="Tableau de bord avec le rappel : 3 messages à envoyer"></figure>
+  </section>
+
+  <section class="etape">
+    <p class="num">Étape 4</p>
+    <h3>Relire, confirmer, envoyer</h3>
+    <p>La page « Messages à envoyer » se lit en cartes ou en tableau. À chaque envoi, l'outil demande : « Êtes-vous sûr de cet envoi ? »</p>
+    <ul>
+      <li><b>WhatsApp :</b> WhatsApp s'ouvre avec le message déjà écrit. La personne l'envoie, puis confirme dans l'outil qu'il est bien parti.</li>
+      <li><b>E-mail :</b> l'e-mail part dès la confirmation.</li>
+    </ul>
+    <p>En cas d'erreur de saisie, l'agence peut supprimer une demande tant que rien n'a été envoyé.</p>
+    <figure><img loading="lazy" src="img/outil-confirmation.png" alt="Question de confirmation avant l'envoi d'un message WhatsApp"></figure>
+  </section>
+
+  <section class="etape">
+    <p class="num">Étape 5</p>
+    <h3>Suivre les demandes envoyées</h3>
+    <p>Une page réunit toutes les demandes parties, avec une recherche et des filtres. Elle indique si le client a ouvert le lien. L'outil ne peut pas savoir si le client a ensuite publié un avis : cela se vérifie sur la fiche Google.</p>
+    <figure><img loading="lazy" src="img/outil-envoyees.png" alt="Liste des demandes envoyées, avec l'ouverture du lien"></figure>
+  </section>
+
+  <h2 id="messages">Ce que reçoit le client</h2>
+  <p class="sous">Les messages existent en français, en arabe (une version religieuse et une version neutre), en anglais et en espagnol. Chacun porte le nom de l'agence et son numéro de téléphone, pour que le client puisse la joindre directement.</p>
+  <div class="trio">
+    <figure><img loading="lazy" src="img/outil-message-whatsapp.png" alt="Message WhatsApp en français"><figcaption>WhatsApp, en français, après des obsèques.</figcaption></figure>
+    <figure><img loading="lazy" src="img/outil-email-fr.png" alt="E-mail en français"><figcaption>E-mail en français, sur ordinateur.</figcaption></figure>
+    <figure><img loading="lazy" src="img/outil-email-ar.png" alt="E-mail en arabe"><figcaption>E-mail en arabe, version religieuse, sur téléphone.</figcaption></figure>
+  </div>
+
+  <h2 id="siege">Ce que voient les agences, ce que voit le siège</h2>
+  <div class="defile"><table>
+    <thead><tr><th>Action</th><th>Agence</th><th>Siège</th></tr></thead>
+    <tbody>
+      <tr><th>Voir les demandes</th><td>Les siennes</td><td>Celles de toutes les agences</td></tr>
+      <tr><th>Programmer et envoyer</th><td>Pour ses clients</td><td>Pour toutes les agences</td></tr>
+      <tr><th>Supprimer une demande</th><td>Tant que rien n'est envoyé</td><td>À tout moment</td></tr>
+      <tr><th>Comparer les agences, voir l'historique</th><td>Non</td><td>Oui</td></tr>
+      <tr><th>Gérer les comptes et les liens Google</th><td>Non</td><td>Oui</td></tr>
+      <tr><th>Connexion</th><td>Mot de passe</td><td>Mot de passe et code sur téléphone</td></tr>
+    </tbody>
+  </table></div>
+  <figure><img loading="lazy" src="img/outil-siege.png" alt="Vue du siège : messages à envoyer de toutes les agences"><figcaption>La vue du siège : les messages de toutes les agences, avec un filtre par agence.</figcaption></figure>
+  <figure class="petit"><img loading="lazy" src="img/outil-telephone.png" alt="L'outil sur téléphone"><figcaption>Le même outil, sur téléphone.</figcaption></figure>
+
+  <h2 id="quand">Quand envoyer le message</h2>
+  <p class="sous">L'outil propose ces dates ; l'agence peut toujours les changer.</p>
+  <div class="defile"><table>
+    <thead><tr><th>Service</th><th>Date proposée</th></tr></thead>
+    <tbody>
+      <tr><th>Obsèques</th><td>10 jours après l'inhumation, à 11 h</td></tr>
+      <tr><th>Rapatriement de corps</th><td>10 jours après l'arrivée du défunt, à 11 h</td></tr>
+      <tr><th>Ambulance</th><td>3 heures après, entre 10 h et 19 h. Ne pas envoyer si le patient est décédé ou dans un état grave.</td></tr>
+      <tr><th>Dépannage et remorquage</th><td>3 heures après, entre 10 h et 19 h</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="regles">Les règles à respecter</h2>
+  <div class="duo">
+    <div class="carte">
+      <h3>Envers Google</h3>
+      <ul>
+        <li>Demander à tous les clients, pas seulement aux clients satisfaits.</li>
+        <li>Ne rien offrir en échange d'un avis.</li>
+        <li>Ne jamais écrire un avis à la place d'un client.</li>
+      </ul>
+    </div>
+    <div class="carte">
+      <h3>Envers les familles</h3>
+      <ul>
+        <li>Un seul message par client, sans relance.</li>
+        <li>Un ton sobre, et une participation toujours libre.</li>
+        <li>Le nom, le numéro et l'e-mail sont effacés automatiquement 6 mois après l'intervention.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Une fiche Google par agence</h2>
+  <p class="sous">Nous recommandons que chaque agence reçoive les avis sur sa propre fiche, plutôt que de tout réunir sur celle du siège. Les familles cherchent dans leur ville : des avis à Fès aident l'agence de Fès, pas des avis à Casablanca. Nador, Laâyoune et Dakhla n'ont pas encore de fiche : en attendant, leurs messages mènent à celle du siège, à Casablanca.</p>
+
+  <h2 id="fournir">Ce que la CMPF doit fournir</h2>
+  <div class="carte">
+    <ul>
+      <li><b>L'hébergement</b> de l'outil et l'accès aux réglages du nom de domaine cmpf.ma.</li>
+      <li><b>Une adresse e-mail d'envoi</b>, commune à toutes les agences, avec ses paramètres de connexion.</li>
+      <li><b>L'adresse e-mail de chaque agence</b>, pour les rappels.</li>
+      <li><b>Le lien « Demander des avis »</b> de la fiche Google de chaque agence. Sans lui, le client arrive sur la fiche et doit chercher le bouton « Avis ».</li>
+      <li><b>Les fiches Google</b> de Nador, Laâyoune et Dakhla.</li>
+      <li><b>Le nom des personnes</b> qui utiliseront l'outil, dans chaque agence et au siège.</li>
+      <li><b>La relecture des messages</b>, surtout en arabe.</li>
+      <li><b>Une vérification juridique</b> : savoir si ce fichier de clients doit être déclaré à la CNDP (loi 09-08 sur les données personnelles).</li>
+    </ul>
+  </div>
+
+  <h2 id="suite">Ce qui pourra venir plus tard</h2>
+  <p class="sous">Au départ, les messages WhatsApp partent du compte WhatsApp ouvert sur l'appareil de l'agence. Ensuite, ils pourront partir directement de l'outil, depuis un numéro unique de la CMPF, grâce au service professionnel de WhatsApp. Ce service demande un compte validé par WhatsApp et il est payant.</p>
+
+</div></main>
+
+<footer><div class="wrap">Captures faites sur la copie de travail le 19 décembre 2026. <a href="index.html">Retour à l'état des lieux du site</a></div></footer>
+
+<div id="loupe" role="dialog" aria-label="Image agrandie"><img alt=""></div>
+<script>
+const loupe = document.getElementById('loupe');
+document.addEventListener('click', e => {
+  if (e.target.matches('figure img')) { const i = loupe.querySelector('img'); i.src = e.target.src; i.alt = e.target.alt; loupe.style.display = 'block'; loupe.scrollTop = 0; }
+  else if (e.target.closest('#loupe')) loupe.style.display = 'none';
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') loupe.style.display = 'none'; });
+</script>
+</body>
+</html>

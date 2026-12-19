@@ -70,13 +70,14 @@ h3.sous-titre{font-size:18px;margin:32px 0 12px}
 .galerie figure:not(.large) img{max-height:620px}
 .galerie figcaption{font-size:14px;color:var(--doux);margin-top:10px}
 @media (max-width:860px){.duo,.texte{grid-template-columns:1fr}.cadre{height:60vh}}
+@media (max-width:600px){td.n{white-space:normal}th,td{padding:8px;overflow-wrap:anywhere}.avis,.invisibles,.galerie{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
   <h1>Site cmpf.ma — état des lieux, avant et après</h1>
-  <p class="sous">Ce document montre, page par page, le site tel qu'il est en ligne aujourd'hui et la nouvelle version préparée. Pour chaque page, il indique ce qui a changé et pourquoi cette décision a été prise. Les travaux invisibles à l'écran (sécurité, informations destinées à Google, langues) sont décrits ensuite, puis le nouvel outil de demande d'avis Google.</p>
+  <p class="sous">Ce document montre, page par page, le site tel qu'il est en ligne aujourd'hui et la nouvelle version préparée. Pour chaque page, il indique ce qui a changé et pourquoi cette décision a été prise. Les travaux invisibles à l'écran (sécurité, informations destinées à Google, langues) sont décrits ensuite, puis le nouvel outil de demande d'avis Google, qui a <a href="demandes-avis.html">sa propre page</a>.</p>
   <div class="lecture">
     <div><b>Avant</b>Le site actuellement en ligne, cmpf.ma.</div>
     <div><b>Après</b>La nouvelle version, sur la copie de travail. Elle sera mise en ligne en une seule fois, à une date à fixer.</div>
@@ -106,7 +107,7 @@ h3.sous-titre{font-size:18px;margin:32px 0 12px}
       <tr><td>Services publiés en double sur Google</td><td class="n">3 paires</td><td class="n">0</td></tr>
       <tr><td>Langues</td><td class="n">FR, EN, ES (automatique)</td><td class="n">FR, EN, ES, AR (relues)</td></tr>
       <tr><td>Pages contrôlées dans les 4 langues sans erreur (liens, redirections, titres)</td><td class="n">non contrôlé</td><td class="n">207 sur 207</td></tr>
-      <tr><td>Outil pour demander des avis Google aux clients</td><td class="n">aucun</td><td class="n">prêt (WhatsApp et e-mail, 4 langues)</td></tr>
+      <tr><td>Outil pour demander des avis Google aux clients</td><td class="n">aucun</td><td class="n"><a href="demandes-avis.html">développé et testé</a>, pas encore en ligne</td></tr>
       <tr><td>Clics depuis Google (28 jours)</td><td class="n">764</td><td class="n">à mesurer 4 à 8 semaines après la mise en ligne</td></tr>
     </tbody>
   </table>
@@ -119,57 +120,19 @@ h3.sous-titre{font-size:18px;margin:32px 0 12px}
   <div class="invisibles" id="invisibles"></div>
 
   <h2 id="avis">Nouveau : les demandes d'avis Google</h2>
-  <p class="sous">Après chaque intervention, la CMPF envoie au client un message unique, sobre et respectueux, qui l'invite à donner son avis sur la fiche Google de l'agence. Plus une agence a d'avis récents, plus elle apparaît dans Google Maps et plus elle inspire confiance.</p>
+  <p class="sous">Après une intervention, l'agence invite le client à donner son avis sur Google, par WhatsApp ou par e-mail. Un outil à part, réservé aux agences et au siège, prépare le message et rappelle quand l'envoyer.</p>
   <div class="avis">
     <div class="carte">
-      <h3>Le principe</h3>
-      <p>Le message part par WhatsApp, par e-mail, ou les deux : la personne chargée des envois choisit pour chaque client.</p>
-      <p>Il existe en français, en arabe (version religieuse pour une famille musulmane, version neutre sinon), en anglais et en espagnol. Le nom du client, l'agence et le service sont remplis automatiquement.</p>
-      <p class="pq"><b>Pourquoi :</b> les avis récents comptent parmi les premiers critères de Google pour classer une agence dans Google Maps. La plupart des clients satisfaits ne pensent pas à en laisser un si on ne le leur demande pas.</p>
+      <h3>L'essentiel</h3>
+      <ul>
+        <li>L'agence saisit le client et programme la demande.</li>
+        <li>Le jour prévu, elle reçoit un rappel, relit le message et confirme l'envoi. Rien ne part sans son accord.</li>
+        <li>Le siège voit les demandes de toutes les agences et peut envoyer à leur place.</li>
+        <li>Messages en français, arabe, anglais et espagnol.</li>
+      </ul>
+      <p style="margin-top:14px"><a href="demandes-avis.html"><b>Voir la présentation complète de l'outil</b></a> : parcours en images, messages reçus, règles et éléments à fournir.</p>
     </div>
-    <div class="carte">
-      <h3>Comment ça marche, pour la personne chargée des envois</h3>
-      <ol>
-        <li>Après l'intervention, elle se connecte à son espace sur le site (elle ne voit que cet outil) et clique sur « Ajouter un client » : agence, service, date, langue, nom, numéro WhatsApp ou e-mail.</li>
-        <li>L'outil propose une date d'envoi, modifiable, et affiche le message rempli. Elle peut le retoucher pour ce client.</li>
-        <li>Le jour prévu, l'e-mail part tout seul. Le message WhatsApp apparaît dans « À envoyer » : un clic ouvre WhatsApp avec le texte prêt, elle l'envoie puis clique sur « C'est envoyé ».</li>
-        <li>La liste indique si le client a ouvert le lien d'avis.</li>
-      </ol>
-    </div>
-  </div>
-  <table>
-    <thead><tr><th>Service</th><th>Quand envoyer le message</th></tr></thead>
-    <tbody>
-      <tr><td>Obsèques</td><td>Au moment que vous jugez opportun ; de préférence 10 jours après l'inhumation, vers 11 h</td></tr>
-      <tr><td>Rapatriement de corps</td><td>Au moment que vous jugez opportun ; de préférence 10 jours après l'arrivée du défunt, vers 11 h</td></tr>
-      <tr><td>Ambulance</td><td>Au moment que vous jugez opportun ; de préférence le jour même, environ 3 h après (entre 10 h et 19 h). Pas d'envoi si le patient est décédé ou dans un état grave</td></tr>
-      <tr><td>Dépannage et remorquage</td><td>Au moment que vous jugez opportun ; de préférence le jour même, environ 3 h après (entre 10 h et 19 h)</td></tr>
-    </tbody>
-  </table>
-  <div class="regles"><b>Règles respectées (exigences de Google) :</b> tous les clients reçoivent la demande, satisfaits ou non ; un seul message, sans relance ; rien en échange d'un avis. Les noms, numéros et adresses sont effacés automatiquement 6 mois après l'intervention (loi 09-08).</div>
-
-  <h3 class="sous-titre">À quoi ressemblent les messages</h3>
-  <div class="galerie">
-    <figure><img loading="lazy" src="img/avis-whatsapp-fr.png" alt="Message WhatsApp de demande d'avis reçu par un client"><figcaption>Message WhatsApp reçu par le client. Le lien court cmpf.ma/avis/… mène directement à la page d'avis Google de l'agence ; WhatsApp affiche au-dessus un aperçu avec le logo de la CMPF. (Reconstitution, exemple fictif.)</figcaption></figure>
-    <figure><img loading="lazy" src="img/avis-email-ar-mobile.png" alt="E-mail de demande d'avis en arabe, sur téléphone"><figcaption>E-mail en arabe, sur téléphone (exemple fictif).</figcaption></figure>
-    <figure class="large"><img loading="lazy" src="img/avis-email-fr.png" alt="E-mail de demande d'avis en français, sur ordinateur"><figcaption>E-mail sur ordinateur, aux couleurs de la CMPF, avec le bouton « Donner mon avis sur Google » (exemple fictif).</figcaption></figure>
-  </div>
-
-  <h3 class="sous-titre">L'outil dans l'espace d'administration</h3>
-  <div class="galerie">
-    <figure class="large"><img loading="lazy" src="img/avis-outil-ajout.png" alt="Écran Ajouter un client de l'outil de demandes d'avis"><figcaption>Écran « Ajouter un client », avec l'aperçu du message (exemple fictif).</figcaption></figure>
-    <figure class="large"><img loading="lazy" src="img/avis-outil-liste.png" alt="Liste des demandes d'avis"><figcaption>Liste des demandes : messages WhatsApp du jour à envoyer, puis toutes les demandes avec leur statut et l'ouverture du lien d'avis (exemples fictifs).</figcaption></figure>
-  </div>
-
-  <h3 class="sous-titre">Ce qu'il faut de la CMPF avant la mise en service</h3>
-  <div class="carte">
-    <ul>
-      <li>Désigner la personne chargée des envois (un compte lui sera créé).</li>
-      <li>Une adresse e-mail de la CMPF pour l'envoi des messages (sinon les e-mails risquent d'arriver en courrier indésirable).</li>
-      <li>Le lien « Demander des avis » de la fiche Google de chaque agence (sans lui, le message renvoie vers la fiche, et le client doit chercher le bouton « Avis »).</li>
-      <li>Les fiches Google de Nador, Laâyoune et Dakhla : sans fiche, aucune demande n'est possible pour ces agences.</li>
-      <li>La relecture des messages en arabe, et si possible en anglais et en espagnol.</li>
-    </ul>
+    <div class="galerie"><figure><img loading="lazy" src="img/outil-rappel.png" alt="Tableau de bord de l'outil, avec le rappel des messages à envoyer"><figcaption>Le tableau de bord d'une agence (exemple fictif).</figcaption></figure></div>
   </div>
 
   <h2 id="suite">Ce qui reste à faire</h2>
@@ -178,7 +141,7 @@ h3.sous-titre{font-size:18px;margin:32px 0 12px}
       <li><b>Mise en ligne</b> de la nouvelle version, en une seule fois, après avoir vérifié ce qui a changé sur le site en ligne depuis la création de la copie de travail (articles, formulaires, comptes), pour ne rien perdre.</li>
       <li><b>Fiches Google des agences</b> : la position exacte et le lien de la fiche sont en place pour 10 agences. Il manque la position de Tétouan et les fiches de Nador, Laâyoune et Dakhla, en attente de validation par Google.</li>
       <li><b>Mesures après la mise en ligne</b> : vitesse (PageSpeed), pages présentes dans Google, clics et positions, 4 à 8 semaines après.</li>
-      <li><b>Demandes d'avis</b> : mise en service après la mise en ligne, dès que la CMPF a fourni les éléments ci-dessus.</li>
+      <li><b>Demandes d'avis</b> : mise en service dès que la CMPF a fourni les <a href="demandes-avis.html#fournir">éléments nécessaires</a>.</li>
       <li><b>Ce qui est attendu de la CMPF</b> : accès à l'hébergement, licences des extensions payantes, changement des mots de passe, photos des agences et des équipes, relecture de l'arabe, et les éléments pour les demandes d'avis.</li>
     </ul>
   </div>
